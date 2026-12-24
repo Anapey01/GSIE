@@ -4,6 +4,8 @@ import Header from '@/components/figma/Header';
 import HeroSection from '@/components/figma/HeroSection';
 import AboutSection from '@/components/figma/AboutSection';
 import FounderSection from '@/components/figma/FounderSection';
+import InaugurationSection from '@/components/figma/InaugurationSection';
+import PatronSection from '@/components/figma/PatronSection';
 import ExecutivesSection from '@/components/figma/ExecutivesSection';
 import NewsSection from '@/components/figma/NewsSection';
 import GallerySection from '@/components/figma/GallerySection';
@@ -22,6 +24,8 @@ export default async function Home() {
         <HeroSection />
         <AboutSection />
         <FounderSection />
+        <InaugurationSection />
+        <PatronSection />
         <ExecutivesSection />
         <NewsSection />
         <GallerySection />
