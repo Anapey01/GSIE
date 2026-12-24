@@ -1,6 +1,6 @@
-# Ghana Institution of Engineering (GhIE) — AAMUSTED Student Chapter Platform
+# Ghana Institution of Engineering (GhIE) — USTED Student Chapter Platform
 
-Official digital platform for the **Ghana Institution of Engineering (GhIE) Student Chapter** at **AAMUSTED (Kumasi & Mampong Campuses)**.
+Website for the **Ghana Institution of Engineering (GhIE) Student Chapter** at **the University of Skills Training and Entrepreneurial Development (USTED)**.
 
 ---
 
@@ -47,8 +47,8 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 - **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
 - **UI Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animations**: [GSAP](https://gsap.com/) & `@gsap/react`
+- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
+- **Animations**: [GSAP](https://gsap.com/) (preloader only)
 - **Icons**: [Lucide React](https://lucide.dev/)
 
 ---
@@ -65,24 +65,30 @@ All collaborators must strictly follow the Human UI/UX Rules (`.gemini/rules/hum
 
 ---
 
+## Editing content
+
+Executives, news, events, contact details and the membership link all live in `lib/site.js`. Empty fields stay hidden on the site. Past events disappear on their own.
+
+Once the members' portal is connected (see `.env.example`), news and events come from there instead, and the copies in `lib/site.js` are only a backup.
+
+---
+
 ## 📁 Repository Structure
 
 ```
 ├── app/
-│   ├── layout.js       # Root layout with hydration warnings suppressed
-│   ├── page.js         # Main home page composition
-│   └── globals.css     # Global styles & Tailwind directives
+│   ├── layout.js            # Fonts and page metadata
+│   ├── page.js              # Home page composition
+│   ├── not-found.js         # 404 page
+│   └── globals.css          # Shared styles and preloader CSS
 ├── components/
-│   ├── Navbar.jsx      # Navigation bar & mobile drawer
-│   ├── HeroBanner.jsx  # Full-bleed geometric notched animated hero
-│   ├── AboutSection.jsx# Official GhIE historical narrative section
-│   ├── PortalModal.jsx # Student & Alumni Chapter Portal Modal
-│   └── Footer.jsx      # Official footer with contact details
-├── public/
-│   └── images/         # Official GhIE team photos & assets
-├── setup.ps1           # Windows setup script
-├── setup.sh            # Linux/macOS setup script
-└── package.json        # Dependencies & scripts
+│   ├── Preloader.jsx        # Loading animation
+│   └── figma/               # Header, footer and each page section
+├── lib/
+│   └── site.js              # All editable content
+├── public/images/           # Logos and photos
+├── setup.ps1                # Windows setup script
+└── setup.sh                 # Linux/macOS setup script
 ```
 
 ---

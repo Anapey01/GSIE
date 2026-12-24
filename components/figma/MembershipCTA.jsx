@@ -1,50 +1,57 @@
-'use client';
+import Image from 'next/image';
+import { MEMBERSHIP, SITE } from '@/lib/site';
 
-import React from 'react';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+const { contact } = MEMBERSHIP;
+const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`;
+const greeting = `Hello ${contact.name}, I would like to join the GhIE USTED Chapter.`;
+const whatsapp = `https://wa.me/${contact.phone.replace(/\D/g, '')}?text=${encodeURIComponent(greeting)}`;
 
-export default function MembershipCTA({ onOpenPortal }) {
+export default function MembershipCTA() {
   return (
-    <section id="membership" className="w-full bg-[#001e5a] text-white py-16 lg:py-20">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 lg:gap-14">
-          
-          {/* Left: Invitation Copy (w: 700px in Figma) */}
-          <div className="max-w-[700px] flex flex-col gap-4 sm:gap-5">
-            {/* Eyebrow */}
-            <span className="font-sans font-bold text-[12px] text-[#05b0f0] tracking-[0.08em] uppercase">
-              THERE’S A PLACE FOR YOU HERE.
-            </span>
+    <section id="membership" className="bg-slate-100 pb-20 lg:pb-28">
+      <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[min(56vw,88svh)]">
+        <Image
+          src="/images/chapter/chapter-meeting.jpg"
+          alt="Members at a chapter meeting, wearing polo shirts that read Promoting Engineering Excellence"
+          fill
+          sizes="(max-width: 1024px) 180vw, 100vw"
+          quality={90}
+          className="settle object-cover object-[12%_50%] lg:object-[0%_40%]"
+        />
+      </div>
 
-            {/* Invitation Heading */}
-            <h2 className="font-heading font-semibold text-3xl sm:text-4xl lg:text-[44px] text-white leading-[1.15] tracking-tight">
-              Don’t just study the future.<br />
-              Help engineer it.
-            </h2>
-
-            {/* Invitation Description */}
-            <p className="font-sans text-base sm:text-[18px] text-[#c6d5ed] leading-relaxed max-w-[610px]">
-              Bring your curiosity. We’ll bring the community, opportunities and space to grow. Let’s build something that matters.
-            </p>
+      <div className="grid-page relative">
+        <div className="col-[2/14] mt-14 lg:col-[2/8] lg:mt-20">
+          <h2 className="section-title">Become a member</h2>
+          <p className="lead mt-7 max-w-[30rem]">
+            Membership is open to engineering students at USTED. To register, message or call {contact.name}, the{' '}
+            {contact.role.toLowerCase()}.
+          </p>
+          <p className="headline mt-7 text-[clamp(1.5rem,2.4vw,2.25rem)] tracking-[-0.02em]">
+            <a href={tel} className="whitespace-nowrap transition-colors duration-300 hover:text-ghie-hover">
+              {contact.phone}
+            </a>
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a href={SITE.membershipUrl || whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {SITE.membershipUrl ? 'Sign up' : 'Message on WhatsApp'}
+            </a>
+            <a href={tel} className="link">
+              Call {contact.name}
+            </a>
           </div>
+        </div>
 
-          {/* Right: Membership Actions */}
-          <div className="flex flex-col items-start lg:pl-10 gap-4 flex-shrink-0">
-            <button
-              type="button"
-              onClick={() => onOpenPortal ? onOpenPortal() : null}
-              className="inline-flex items-center justify-center gap-3 bg-[#05b0f0] hover:bg-[#049ad3] text-[#001e5a] font-sans font-bold text-[16px] px-7 py-3.5 rounded-[4px] transition-all transform active:scale-95 shadow-lg cursor-pointer"
-            >
-              <span>Become a member</span>
-              <ArrowUpRight className="w-5 h-5 text-[#001e5a]" strokeWidth={2.4} />
-            </button>
-
-            <span className="font-sans text-[14px] text-[#c6d5ed]">
-              Your journey starts with a connection.
-            </span>
-          </div>
-
+        <div className="col-[2/14] mt-12 self-start bg-white p-7 sm:p-10 lg:col-[9/14] lg:-mt-36 lg:p-14">
+          <p className="text-lg text-slate-600">Membership fee</p>
+          <p className="headline mt-2 text-[clamp(2.75rem,5vw,4.75rem)] leading-none tracking-[-0.035em]">{MEMBERSHIP.fee}</p>
+          <ul className="mt-9 lg:mt-14">
+            {MEMBERSHIP.includes.map((item) => (
+              <li key={item} className="border-t border-slate-200 py-4 text-lg font-medium last:pb-0">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -85,6 +85,9 @@ export default function Preloader() {
       });
     }
 
+    // Lets the hero start moving in as the blocks dissolve (see .enter in globals.css)
+    tl.call(() => document.documentElement.setAttribute('data-ready', ''));
+
     // GridFolio signature random block flicker/dissolve
     if (blocks.length > 0) {
       tl.to(blocks, {
@@ -128,7 +131,7 @@ export default function Preloader() {
       {/* Central 3D Gyroscope & Pulsing Status */}
       <div ref={wrapperRef} className="preloader-animation-wrapper">
         <p className="preloader-text">
-          Initializing Chapter Platform • GhIE AAMUSTED
+          Initializing Chapter Platform • GhIE USTED
         </p>
         <div ref={ringFrameRef} className="preloader-ring-frame" />
         <div ref={discFrameRef} className="preloader-disc-frame" />

@@ -1,6 +1,6 @@
 # Permanent Human UI/UX Design System Rules
 
-These rules govern all UI/UX design and frontend development for the **GhIE Student Chapter at AAMUSTED** codebase.
+These rules govern all UI/UX design and frontend development for the **GhIE Student Chapter at USTED** codebase.
 
 ---
 
@@ -22,7 +22,7 @@ These rules govern all UI/UX design and frontend development for the **GhIE Stud
 
 ## 🛑 Rule 3: Proportioned Executive Buttons
 - No full-width giant rounded-2xl bubble buttons.
-- Buttons must use clean executive corners (`rounded-lg` or `rounded-xl`), crisp padding (`px-5 py-2.5`), and official color tokens:
+- Buttons must use square corners (use `btn-primary`), like the photos, and official color tokens:
   - Primary: GhIE Cyan (`#00a2e8` / hover: `#008bcb`)
   - Executive: Deep Navy (`#0c2340`)
 
@@ -37,5 +37,4 @@ These rules govern all UI/UX design and frontend development for the **GhIE Stud
 - **Primary Accent**: GhIE Cyan (`#00a2e8`)
 - **Executive Dark**: Deep Navy (`#0c2340`)
 - **Background**: Crisp White (`#ffffff`) / Slate (`#f8fafc`)
-- **Headings Font**: Montserrat (`font-heading`)
-- **Body Font**: Inter (`font-sans`) & Open Sans
+- **Font**: Archivo, slightly wide (`headline` or `section-title`), for headlines; Hanken Grotesk (`font-sans`) for everything else

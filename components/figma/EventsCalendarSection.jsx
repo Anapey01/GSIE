@@ -1,276 +1,136 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const CALENDAR_WEEKS = [
-  // Week 1
-  [
-    { day: 28, isPrev: true },
-    { day: 29, isPrev: true },
-    { day: 30, isPrev: true },
-    { day: 1 },
-    { day: 2 },
-    { day: 3 },
-    { day: 4 },
-  ],
-  // Week 2
-  [
-    { day: 5 },
-    { day: 6 },
-    { day: 7 },
-    { day: 8 },
-    { day: 9 },
-    { day: 10 },
-    { day: 11 },
-  ],
-  // Week 3
-  [
-    { day: 12 },
-    { day: 13 },
-    { day: 14 },
-    { day: 15, isToday: true },
-    { day: 16, isEvent: true },
-    { day: 17 },
-    { day: 18 },
-  ],
-  // Week 4
-  [
-    { day: 19 },
-    { day: 20 },
-    { day: 21, isEvent: true },
-    { day: 22 },
-    { day: 23 },
-    { day: 24 },
-    { day: 25 },
-  ],
-  // Week 5
-  [
-    { day: 26 },
-    { day: 27 },
-    { day: 28, isEvent: true },
-    { day: 29 },
-    { day: 30 },
-    { day: 31 },
-    { day: 1, isNext: true },
-  ],
-];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-const UPCOMING_EVENTS = [
-  {
-    day: '16',
-    weekday: 'FRI',
-    category: 'HANDS-ON WORKSHOP',
-    title: 'Build lab: Intro to Arduino',
-    venue: '2:00 PM – 4:30 PM  •  Engineering Makerspace',
-  },
-  {
-    day: '21',
-    weekday: 'WED',
-    category: 'CAREERS & CONNECTIONS',
-    title: 'Engineering your next chapter',
-    venue: '5:00 PM – 6:30 PM  •  Main Lecture Theatre',
-  },
-  {
-    day: '28',
-    weekday: 'WED',
-    category: 'COMMUNITY',
-    title: 'Ideas night: From what if to why not',
-    venue: '6:00 PM – 8:00 PM  •  Student Innovation Hub',
-  },
-];
+const isoDate = (year, month, day) =>
+  `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
-export default function EventsCalendarSection() {
-  const [selectedDay, setSelectedDay] = useState(16);
+const formatDate = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+export default function EventsCalendarSection({ events }) {
+  // The page is prerendered at build time, so today's date is only known in the browser.
+  const [today, setToday] = useState(null);
+  const [view, setView] = useState(null);
+
+  useEffect(() => {
+    const now = new Date();
+    setToday(isoDate(now.getFullYear(), now.getMonth(), now.getDate()));
+    setView({ year: now.getFullYear(), month: now.getMonth() });
+  }, []);
+
+  const changeMonth = (step) =>
+    setView(({ year, month }) => {
+      const next = new Date(year, month + step, 1);
+      return { year: next.getFullYear(), month: next.getMonth() };
+    });
+
+  const upcoming = today
+    ? events.filter((event) => event.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+    : [];
 
   return (
-    <section id="events" className="w-full bg-white py-16 lg:py-20 border-b border-slate-100">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 flex flex-col gap-8 lg:gap-10">
-        
-        {/* Section Introduction */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-[800px] flex flex-col gap-3">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5">
-              <div className="w-[24px] h-[3px] bg-[#05b0f0] rounded-full" />
-              <span className="font-sans font-bold text-[12px] text-[#001e5a] tracking-[0.08em] uppercase">
-                MAKE TIME FOR WHAT’S NEXT
-              </span>
+    <section id="events" className="pb-16 lg:pb-20">
+      <div className="container-page">
+        <div className={`border-t border-slate-200 ${upcoming.length === 0 ? 'pt-7' : 'pt-10 lg:pt-14'}`}>
+          {upcoming.length === 0 ? (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <h2 className="headline text-2xl tracking-[-0.02em]">Events</h2>
+              <p className="text-lg text-slate-600">No events are scheduled right now. New dates will be posted here.</p>
             </div>
-
-            {/* Heading */}
-            <h2 className="font-heading font-semibold text-3xl sm:text-4xl lg:text-[36px] text-[#001e5a] tracking-tight leading-tight">
-              Good things happen when you show up.
-            </h2>
-
-            {/* Description */}
-            <p className="font-sans text-base sm:text-[17px] text-[#617086] leading-relaxed">
-              Workshops, conversations and moments that bring our community together.
-            </p>
-          </div>
-
-          {/* Section Link */}
-          <Link
-            href="#events"
-            className="inline-flex items-center gap-2.5 text-[#001e5a] hover:text-[#05b0f0] font-sans font-bold text-[16px] transition-colors pb-1 flex-shrink-0 group"
-          >
-            <span>View all events</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        {/* Events Layout (2 columns: Month Calendar + Upcoming Events) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          
-          {/* Month Calendar (596px in Figma, ~5 cols in 12-col grid) */}
-          <div className="lg:col-span-5 w-full bg-white border border-slate-200 rounded-[8px] p-6 sm:p-7 shadow-xs">
-            {/* Month Navigation */}
-            <div className="flex items-center justify-between pb-5 border-b border-slate-100">
-              <h3 className="font-heading font-semibold text-[21px] sm:text-[23px] text-[#001e5a]">
-                October 2026
-              </h3>
-              <div className="flex items-center gap-4 text-[#001e5a]">
-                <button
-                  type="button"
-                  aria-label="Previous Month"
-                  className="p-1 hover:text-[#05b0f0] transition-colors rounded hover:bg-slate-50"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next Month"
-                  className="p-1 hover:text-[#05b0f0] transition-colors rounded hover:bg-slate-50"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Weekday Headings */}
-            <div className="grid grid-cols-7 pt-4 pb-2 text-center">
-              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
-                <span
-                  key={day}
-                  className="font-sans font-semibold text-[12px] text-[#617086]"
-                >
-                  {day}
-                </span>
-              ))}
-            </div>
-
-            {/* Calendar Weeks */}
-            <div className="flex flex-col gap-1 py-1">
-              {CALENDAR_WEEKS.map((week, wIdx) => (
-                <div key={wIdx} className="grid grid-cols-7 text-center">
-                  {week.map((item, dIdx) => {
-                    const isMuted = item.isPrev || item.isNext;
-                    const isSelected = selectedDay === item.day && !isMuted;
-
-                    return (
-                      <div
-                        key={dIdx}
-                        onClick={() => !isMuted && setSelectedDay(item.day)}
-                        className="h-[48px] sm:h-[51px] flex flex-col items-center justify-center cursor-pointer group"
-                      >
-                        <div
-                          className={`w-[36px] h-[36px] rounded-full flex items-center justify-center text-[15px] transition-all ${
-                            item.isToday
-                              ? 'bg-[#001e5a] text-white font-bold'
-                              : item.isEvent
-                              ? 'bg-[#eaf7fd] text-[#001e5a] font-bold group-hover:bg-[#05b0f0] group-hover:text-[#001e5a]'
-                              : isMuted
-                              ? 'text-[#b6beca] font-normal'
-                              : 'text-[#001e5a] font-normal group-hover:bg-slate-100'
-                          }`}
-                        >
-                          {item.day}
-                        </div>
-                        {/* Event marker dot */}
-                        <div className="h-[4px] mt-0.5">
-                          {item.isEvent && (
-                            <div className="w-1 h-1 rounded-full bg-[#05b0f0]" />
+          ) : (
+            <>
+              <h2 className="section-title">Events</h2>
+              <div className="mt-10 grid items-start gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-14">
+                <ul className="border-t border-slate-200 lg:col-span-7">
+                  {upcoming.map((event) => (
+                    <li key={event.date + event.title} className="grid gap-2 border-b border-slate-200 py-7 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                      <p className="text-slate-600">{formatDate(event.date)}</p>
+                      <div>
+                        <h3 className="headline text-2xl leading-tight tracking-[-0.02em]">
+                          {event.url ? (
+                            <a href={event.url} className="link">
+                              {event.title}
+                            </a>
+                          ) : (
+                            event.title
                           )}
-                        </div>
+                        </h3>
+                        <p className="mt-2 text-lg text-slate-600">{[event.time, event.venue].filter(Boolean).join(', ')}</p>
                       </div>
-                    );
-                  })}
+                    </li>
+                  ))}
+                </ul>
+                <div className="bg-slate-50 p-5 sm:p-7 lg:col-span-5">
+                  <MonthGrid events={events} view={view} today={today} onChange={changeMonth} />
                 </div>
-              ))}
-            </div>
-
-            {/* Calendar Legend */}
-            <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between text-[12px] text-[#617086]">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#05b0f0]" />
-                <span>Chapter event</span>
               </div>
-              <div>Today: 15 October</div>
-            </div>
-          </div>
-
-          {/* Upcoming Events List (628px in Figma, ~7 cols) */}
-          <div className="lg:col-span-7 flex flex-col">
-            {/* Upcoming Heading */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-              <h3 className="font-heading font-semibold text-[20px] sm:text-[22px] text-[#001e5a]">
-                Coming up this month
-              </h3>
-              <span className="font-sans text-[12px] text-[#617086]">
-                All times GMT
-              </span>
-            </div>
-
-            {/* Events items */}
-            <div className="flex flex-col">
-              {UPCOMING_EVENTS.map((evt, idx) => (
-                <div
-                  key={idx}
-                  className="py-5 sm:py-6 border-b border-slate-200 flex items-center gap-4 sm:gap-6 group hover:bg-slate-50/80 px-2 sm:px-3 rounded-md transition-colors cursor-pointer"
-                >
-                  {/* Date Badge (65 x 76 in Figma, bg: #eaf7fd) */}
-                  <div className="w-[60px] sm:w-[65px] h-[70px] sm:h-[76px] rounded-[4px] bg-[#eaf7fd] flex flex-col items-center justify-center flex-shrink-0 group-hover:bg-[#05b0f0]/20 transition-colors">
-                    <span className="font-heading font-semibold text-[24px] sm:text-[28px] text-[#001e5a] leading-none">
-                      {evt.day}
-                    </span>
-                    <span className="font-sans font-bold text-[10px] sm:text-[11px] text-[#001e5a] tracking-wider uppercase mt-1">
-                      {evt.weekday}
-                    </span>
-                  </div>
-
-                  {/* Event Details */}
-                  <div className="flex flex-col flex-grow gap-1">
-                    <span className="font-sans font-bold text-[10px] text-[#617086] tracking-wider uppercase">
-                      {evt.category}
-                    </span>
-                    <h4 className="font-heading font-semibold text-[17px] sm:text-[19px] text-[#001e5a] group-hover:text-[#05b0f0] transition-colors leading-snug">
-                      {evt.title}
-                    </h4>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#617086]">
-                      {evt.venue}
-                    </p>
-                  </div>
-
-                  {/* Action Icon */}
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-slate-400 group-hover:text-[#001e5a] group-hover:bg-white transition-all">
-                    <ArrowUpRight className="w-5 h-5" />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Sample Events Note */}
-            <div className="pt-4">
-              <p className="font-sans text-[12px] text-[#617086]">
-                Illustrative events and venues • A sample programme for the student chapter.
-              </p>
-            </div>
-          </div>
-
+            </>
+          )}
         </div>
-
       </div>
     </section>
+  );
+}
+
+function MonthGrid({ events, view, today, onChange }) {
+  const { year, month } = view;
+  const leadingBlanks = (new Date(year, month, 1).getDay() + 6) % 7; // weeks start on Monday
+  const dayCount = new Date(year, month + 1, 0).getDate();
+  const label = new Date(year, month, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <h3 className="headline text-xl tracking-[-0.01em]" aria-live="polite">
+          {label}
+        </h3>
+        <div className="flex gap-1 text-ghie-navy">
+          <button type="button" aria-label="Previous month" onClick={() => onChange(-1)} className="p-2 transition-colors hover:bg-slate-200">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" aria-label="Next month" onClick={() => onChange(1)} className="p-2 transition-colors hover:bg-slate-200">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-7 gap-y-1 text-center">
+        {WEEKDAYS.map((day) => (
+          <span key={day} className="pb-2 text-sm text-slate-600">
+            {day}
+          </span>
+        ))}
+        {Array.from({ length: leadingBlanks }, (_, i) => (
+          <span key={`blank-${i}`} />
+        ))}
+        {Array.from({ length: dayCount }, (_, i) => {
+          const date = isoDate(year, month, i + 1);
+          const event = events.find((item) => item.date === date);
+          const isToday = date === today;
+          return (
+            <span
+              key={date}
+              title={event?.title}
+              aria-current={isToday ? 'date' : undefined}
+              className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full ${
+                isToday ? 'bg-ghie-navy font-semibold text-white' : 'text-slate-700'
+              } ${event ? 'font-semibold ring-2 ring-ghie-cyan' : ''}`}
+            >
+              {i + 1}
+            </span>
+          );
+        })}
+      </div>
+    </>
   );
 }

@@ -1,184 +1,59 @@
-'use client';
-
-import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Instagram, Linkedin, Facebook } from 'lucide-react';
+import { SITE } from '@/lib/site';
+
+const CONTACTS = [
+  SITE.email && { label: SITE.email, href: `mailto:${SITE.email}` },
+  SITE.phone && { label: SITE.phone, href: `tel:${SITE.phone.replace(/[^+\d]/g, '')}` },
+  SITE.instagram && { label: 'Instagram', href: SITE.instagram },
+  SITE.linkedin && { label: 'LinkedIn', href: SITE.linkedin },
+  SITE.facebook && { label: 'Facebook', href: SITE.facebook },
+].filter(Boolean);
+
+const LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Executives', href: '#executives' },
+  { label: 'News', href: '#news' },
+  { label: 'Events', href: '#events' },
+  { label: 'Membership', href: '#membership' },
+];
+
+const GHIE = { label: 'ghie.org.gh', href: 'https://ghie.org.gh' };
 
 export default function FooterSection() {
   return (
-    <footer className="w-full bg-[#001640] text-white pt-14 pb-8">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 flex flex-col gap-10">
-        
-        {/* Footer Information (4 columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          
-          {/* Col 1: Association Summary (410px in Figma, ~4-5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-5 max-w-[410px]">
-            {/* Dual Logos matching Header */}
-            <div className="flex items-center gap-3 py-1">
-              <div className="h-8 sm:h-9 w-auto flex items-center justify-center">
-                <Image
-                  src="/images/ghie-association-logo.png"
-                  alt="Ghana Institution of Engineering (GhIE)"
-                  width={110}
-                  height={36}
-                  className="h-7 sm:h-8 w-auto object-contain brightness-105"
-                />
-              </div>
-
-              <div className="h-6 sm:h-7 w-[1.5px] bg-white/20" />
-
-              <div className="h-8 sm:h-9 w-auto flex items-center justify-center">
-                <Image
-                  src="/images/school-logo.png"
-                  alt="AAMUSTED University"
-                  width={130}
-                  height={36}
-                  className="h-7 sm:h-8 w-auto object-contain brightness-105"
-                />
-              </div>
+    <footer className="bg-ghie-navy text-slate-300">
+      <div className="container-page py-16 lg:py-20">
+        <div className="grid grid-cols-2 gap-12 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-5">
+              <Image src="/images/ghie-logo-white.png" alt="Ghana Institution of Engineering" width={435} height={141} sizes="150px" className="h-12 w-auto" />
+              <Image src="/images/aamusted-logo-white.png" alt="University of Skills Training and Entrepreneurial Development" width={951} height={235} sizes="200px" className="h-12 w-auto" />
             </div>
-
-            {/* Purpose */}
-            <p className="font-sans text-[15px] sm:text-[16px] text-[#c6d5ed] leading-relaxed max-w-[340px]">
-              Connecting students. Developing potential. Engineering a better tomorrow, together.
+            <p className="mt-7 max-w-[26rem] text-lg leading-relaxed">
+              The Ghana Institution of Engineering student chapter at USTED.
             </p>
-
-            {/* Social Channels */}
-            <div className="flex items-center gap-5 text-[#c6d5ed]">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="hover:text-[#05b0f0] transition-colors"
-              >
-                <Instagram className="w-5 h-5" strokeWidth={1.8} />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hover:text-[#05b0f0] transition-colors"
-              >
-                <Linkedin className="w-5 h-5" strokeWidth={1.8} />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="hover:text-[#05b0f0] transition-colors"
-              >
-                <Facebook className="w-5 h-5" strokeWidth={1.8} />
-              </a>
-            </div>
           </div>
-
-          {/* Col 2: Explore (150px in Figma, ~2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="font-sans font-bold text-[14px] text-white tracking-wide">
-              Explore
-            </h4>
-            <ul className="flex flex-col gap-3 font-sans text-[14px] text-[#c6d5ed]">
-              <li>
-                <Link href="#about" className="hover:text-white transition-colors">
-                  About the association
-                </Link>
-              </li>
-              <li>
-                <Link href="#executives" className="hover:text-white transition-colors">
-                  Our executives
-                </Link>
-              </li>
-              <li>
-                <Link href="#news" className="hover:text-white transition-colors">
-                  News &amp; stories
-                </Link>
-              </li>
-              <li>
-                <Link href="#events" className="hover:text-white transition-colors">
-                  Events calendar
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Get Involved (150px in Figma, ~2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="font-sans font-bold text-[14px] text-white tracking-wide">
-              Get involved
-            </h4>
-            <ul className="flex flex-col gap-3 font-sans text-[14px] text-[#c6d5ed]">
-              <li>
-                <Link href="#membership" className="hover:text-white transition-colors">
-                  Become a member
-                </Link>
-              </li>
-              <li>
-                <Link href="#volunteer" className="hover:text-white transition-colors">
-                  Volunteer with us
-                </Link>
-              </li>
-              <li>
-                <Link href="#share" className="hover:text-white transition-colors">
-                  Share an idea
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="hover:text-white transition-colors">
-                  Get in touch
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Parent Organisation Resource (255px in Figma, ~3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-3.5">
-            <h4 className="font-sans font-bold text-[14px] text-white tracking-wide">
-              The wider engineering community
-            </h4>
-            <p className="font-sans text-[14px] text-[#c6d5ed] leading-relaxed">
-              Discover the Ghana Institution of Engineering and the profession beyond campus.
-            </p>
-            <a
-              href="https://ghie.org.gh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-sans font-semibold text-[15px] text-[#05b0f0] hover:text-[#38c8ff] transition-colors mt-1"
-            >
-              <span>Visit ghie.org.gh</span>
-              <span className="text-base">↗</span>
-            </a>
-          </div>
-
+          <LinkList title="On this page" links={LINKS} className="lg:col-span-3" />
+          <LinkList title={CONTACTS.length > 0 ? 'Contact' : 'GhIE'} links={[...CONTACTS, GHIE]} className="lg:col-span-3" />
         </div>
-
-        {/* Footer Legal Area */}
-        <div className="flex flex-col gap-4 pt-6 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#c6d5ed]">
-            <p className="font-sans">
-              © 2026 Engineering Students’ Association · Student Chapter
-            </p>
-            <div className="flex items-center gap-6">
-              <Link href="#privacy" className="hover:text-white transition-colors">
-                Privacy policy
-              </Link>
-              <Link href="#accessibility" className="hover:text-white transition-colors">
-                Accessibility
-              </Link>
-            </div>
-          </div>
-
-          {/* Concept disclosure */}
-          <p className="font-sans text-[11px] text-[#8fa5c8] leading-normal">
-            Independent student homepage concept, inspired by GhIE. No official school or chapter affiliation is claimed. Names, imagery, stories and events are illustrative.
-          </p>
-        </div>
-
       </div>
     </footer>
+  );
+}
+
+function LinkList({ title, links, className }) {
+  return (
+    <nav aria-label={title} className={className}>
+      <h2 className="font-semibold text-white">{title}</h2>
+      <ul className="mt-4 space-y-3">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="transition-colors duration-300 hover:text-white">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

@@ -1,204 +1,92 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
-export default function Header({ onOpenPortal }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const LINKS = [
+  { href: '#about', label: 'About' },
+  { href: '#executives', label: 'Executives' },
+  { href: '#news', label: 'News' },
+  { href: '#events', label: 'Events' },
+];
+
+export default function Header({ portalUrl }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="w-full flex flex-col z-50 sticky top-0 shadow-md">
-      {/* 1. Slim Utility Announcement Bar (Solid Deep Navy) */}
-      <div className="w-full bg-[#001640] text-white border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto h-9 px-4 sm:px-8 lg:px-12 flex items-center justify-between text-[13px] sm:text-[14px]">
-          {/* Chapter Notice with live dot */}
-          <div className="flex items-center gap-2.5 text-[#c6d5ed] font-medium truncate">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#05b0f0] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#05b0f0]" />
-            </span>
-            <span>GhIE Student Chapter · A community of thinkers, makers &amp; tomorrow’s engineers.</span>
-          </div>
+    <header
+      className={`sticky top-0 z-[200] border-b bg-white transition-[border-color,box-shadow] duration-500 ${
+        scrolled || open ? 'border-slate-200 shadow-[0_8px_30px_-18px_rgba(12,35,64,0.35)]' : 'border-transparent'
+      }`}
+    >
+      <div className="container-page flex h-[76px] items-center justify-between gap-4">
+        <Link
+          href="/"
+          className={`flex shrink-0 origin-left items-center gap-3 transition-transform sm:gap-4 duration-500 ${scrolled ? 'lg:scale-90' : ''}`}
+        >
+          <Image src="/images/ghie-logo.png" alt="Ghana Institution of Engineering" width={435} height={141} sizes="124px" className="h-8 w-auto max-[359px]:h-6 sm:h-10" priority />
+          <span className="h-8 w-px bg-slate-200" />
+          <Image src="/images/aamusted-logo.png" alt="University of Skills Training and Entrepreneurial Development" width={951} height={235} sizes="162px" className="h-8 w-auto max-[359px]:h-6 sm:h-10" priority />
+        </Link>
 
-          {/* Quick External Links */}
-          <div className="hidden sm:flex items-center gap-6 text-[#c6d5ed]">
-            <a
-              href="https://ghie.org.gh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors flex items-center gap-1 font-medium"
-            >
-              <span>Explore GhIE</span>
-              <span className="text-[12px] text-[#05b0f0]">↗</span>
+        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="text-slate-600 transition-colors duration-300 hover:text-ghie-navy">
+              {link.label}
             </a>
-            <span className="text-white/20">|</span>
-            <a
-              href="#contact"
-              className="hover:text-[#05b0f0] transition-colors font-medium"
-            >
-              Get in touch
+          ))}
+          {portalUrl && (
+            <a href={portalUrl} className="text-slate-600 transition-colors duration-300 hover:text-ghie-navy">
+              Sign in
             </a>
-          </div>
-        </div>
+          )}
+          <a href="#membership" className="btn-primary px-6 py-3">
+            Become a member
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="-mr-2 p-2 lg:hidden"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
 
-      {/* 2. Main Navigation Bar (100% Solid Crisp White — ZERO Transparency / Glassmorphism) */}
-      <div className="w-full bg-white border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto h-[78px] sm:h-[82px] px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-          
-          {/* Left: Brand Identity (Dual Logos Only) */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 group">
-            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 py-1">
-              <div className="h-8 sm:h-10 w-auto flex items-center justify-center">
-                <Image
-                  src="/images/ghie-association-logo.png"
-                  alt="Ghana Institution of Engineering (GhIE)"
-                  width={120}
-                  height={38}
-                  className="h-7 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                  priority
-                />
-              </div>
-
-              <div className="h-6 sm:h-7 w-[1.5px] bg-slate-200" />
-
-              <div className="h-8 sm:h-10 w-auto flex items-center justify-center">
-                <Image
-                  src="/images/school-logo.png"
-                  alt="AAMUSTED University"
-                  width={140}
-                  height={38}
-                  className="h-7 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                  priority
-                />
-              </div>
-            </div>
-          </Link>
-
-          {/* Right: Desktop Navigation Links & Action CTA */}
-          <div className="hidden lg:flex items-center gap-7 xl:gap-8 shrink-0">
-            <nav aria-label="Main Navigation" className="flex items-center gap-1 xl:gap-2">
-              <Link
-                href="/"
-                className="relative px-4 py-2 text-[16px] font-bold text-[#001e5a] hover:text-[#05b0f0] transition-colors whitespace-nowrap flex items-center group"
-              >
-                <span>Home</span>
-                <span className="absolute bottom-0 left-4 right-4 h-[2.5px] bg-[#05b0f0] rounded-full" />
-              </Link>
-
-              <Link
-                href="#about"
-                className="px-4 py-2 text-[16px] font-semibold text-[#475569] hover:text-[#001e5a] hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                About us
-              </Link>
-
-              <Link
-                href="#executives"
-                className="px-4 py-2 text-[16px] font-semibold text-[#475569] hover:text-[#001e5a] hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Executives
-              </Link>
-
-              <Link
-                href="#news"
-                className="px-4 py-2 text-[16px] font-semibold text-[#475569] hover:text-[#001e5a] hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                News &amp; Stories
-              </Link>
-
-              <Link
-                href="#events"
-                className="px-4 py-2 text-[16px] font-semibold text-[#475569] hover:text-[#001e5a] hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                Events
-              </Link>
-            </nav>
-
-            {/* Action CTA Button */}
-            <button
-              type="button"
-              onClick={() => onOpenPortal ? onOpenPortal() : null}
-              className="group inline-flex items-center justify-center gap-2.5 bg-[#05b0f0] hover:bg-[#049ad3] text-[#001e5a] font-sans font-bold text-[16px] px-6 py-3 rounded-full shadow-md active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>Become a member</span>
-              <ArrowUpRight className="w-4 h-4 text-[#001e5a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" strokeWidth={2.4} />
-            </button>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <button
-              onClick={() => onOpenPortal ? onOpenPortal() : null}
-              className="inline-flex items-center justify-center gap-1 bg-[#05b0f0] text-[#001e5a] font-sans font-bold text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-xs active:scale-95 transition-transform shrink-0"
-            >
-              <span>Join</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#001e5a]" strokeWidth={2.4} />
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-lg text-[#001e5a] hover:bg-slate-100 transition-colors shrink-0"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. Mobile Menu Drawer (Solid White) */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-white border-b border-slate-200 px-6 py-6 flex flex-col gap-4 shadow-xl animate-in fade-in slide-in-from-top-3 duration-200">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-sans font-bold text-[18px] text-[#001e5a] flex items-center justify-between py-2.5 border-b border-slate-100"
-          >
-            <span>Home</span>
-            <div className="w-2.5 h-2.5 rounded-full bg-[#05b0f0]" />
-          </Link>
-          <Link
-            href="#about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-sans font-semibold text-[17px] text-[#475569] hover:text-[#001e5a] py-2.5 border-b border-slate-100"
-          >
-            About us
-          </Link>
-          <Link
-            href="#executives"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-sans font-semibold text-[17px] text-[#475569] hover:text-[#001e5a] py-2.5 border-b border-slate-100"
-          >
-            Executives
-          </Link>
-          <Link
-            href="#news"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-sans font-semibold text-[17px] text-[#475569] hover:text-[#001e5a] py-2.5 border-b border-slate-100"
-          >
-            News &amp; Stories
-          </Link>
-          <Link
-            href="#events"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-sans font-semibold text-[17px] text-[#475569] hover:text-[#001e5a] py-2.5 border-b border-slate-100"
-          >
-            Events
-          </Link>
-
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              if (onOpenPortal) onOpenPortal();
-            }}
-            className="w-full mt-3 inline-flex items-center justify-center gap-2 bg-[#05b0f0] text-[#001e5a] font-sans font-bold text-[16px] py-3.5 rounded-full shadow-md"
-          >
-            <span>Become a member</span>
-            <ArrowUpRight className="w-4 h-4 text-[#001e5a]" strokeWidth={2.4} />
-          </button>
-        </div>
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="name-fade absolute inset-x-0 top-full border-b border-slate-200 bg-white px-5 pb-6 pt-2 lg:hidden"
+        >
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="block border-b border-slate-100 py-4 text-xl font-medium">
+              {link.label}
+            </a>
+          ))}
+          {portalUrl && (
+            <a href={portalUrl} className="block border-b border-slate-100 py-4 text-xl font-medium">
+              Sign in
+            </a>
+          )}
+          <a href="#membership" onClick={() => setOpen(false)} className="btn-primary mt-6">
+            Become a member
+          </a>
+        </nav>
       )}
     </header>
   );
