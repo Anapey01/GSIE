@@ -12,7 +12,6 @@ export default function FounderSection() {
           width={982}
           height={1280}
           sizes="(max-width: 768px) 55vw, 40vw"
-          quality={90}
           className="settle aspect-[4/5] w-full object-cover object-top"
         />
       </div>

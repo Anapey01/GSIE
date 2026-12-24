@@ -22,7 +22,7 @@ export default function GallerySection() {
           return (
             <figure key={photo.image} className={place.cell}>
               <div className={`relative overflow-hidden ${place.frame}`}>
-                <Image src={photo.image} alt={photo.alt} fill sizes={place.sizes} quality={90} className="settle object-cover" />
+                <Image src={photo.image} alt={photo.alt} fill sizes={place.sizes} className="settle object-cover" />
               </div>
               <figcaption className={`mt-3 text-slate-600 ${place.caption || ''}`}>{photo.caption}</figcaption>
             </figure>
@@ -35,7 +35,7 @@ export default function GallerySection() {
           <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
             {MEMBERS.photos.map((photo) => (
               <div key={photo.image} className="relative aspect-[4/5] overflow-hidden">
-                <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 768px) 50vw, 25vw" quality={90} className="settle object-cover" />
+                <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="settle object-cover" />
               </div>
             ))}
           </div>

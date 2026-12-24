@@ -14,8 +14,7 @@ export default function MembershipCTA() {
           src="/images/chapter/chapter-meeting.jpg"
           alt="Members at a chapter meeting, wearing polo shirts that read Promoting Engineering Excellence"
           fill
-          sizes="(max-width: 1024px) 180vw, 100vw"
-          quality={90}
+          sizes="(max-width: 768px) 400px, (max-width: 1024px) 180vw, 100vw"
           className="settle object-cover object-[12%_50%] lg:object-[0%_40%]"
         />
       </div>

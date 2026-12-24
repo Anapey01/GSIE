@@ -13,7 +13,6 @@ export default function PatronSection() {
           width={1080}
           height={1350}
           sizes="(max-width: 768px) 55vw, 40vw"
-          quality={90}
           className="settle aspect-[4/5] w-full object-cover object-top"
         />
       </div>

@@ -13,7 +13,7 @@ export default function EventPhotos({ label, photos }) {
       {photos.map((photo) => (
         <figure key={photo.image} style={{ '--ratio': photo.ratio }} className="w-[calc(min(14rem,57vw)*var(--ratio))] shrink-0 snap-start md:w-auto md:min-w-0 md:shrink md:grow-[var(--ratio)] md:basis-0">
           <div className="relative aspect-[var(--ratio)] overflow-hidden bg-slate-100">
-            <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 768px) 300px, 45vw" quality={90} className="object-cover" />
+            <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 768px) 300px, 45vw" className="object-cover" />
           </div>
           <figcaption className="mt-3 text-slate-600">{photo.caption}</figcaption>
         </figure>

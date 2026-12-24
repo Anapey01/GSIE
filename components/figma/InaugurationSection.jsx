@@ -11,7 +11,7 @@ export default function InaugurationSection() {
         <p className="mt-4 text-lg md:mt-5 text-slate-600">{about}</p>
       </div>
       <div className="relative col-[1/15] mt-8 aspect-[4/3] overflow-hidden md:col-[7/15] md:mt-0 lg:aspect-[3/2]">
-        <Image src={group.image} alt={group.alt} fill sizes="(max-width: 768px) 100vw, 66vw" quality={90} className="settle object-cover object-[50%_70%]" />
+        <Image src={group.image} alt={group.alt} fill sizes="(max-width: 768px) 100vw, 66vw" className="settle object-cover object-[50%_70%]" />
       </div>
       <EventPhotos label={`Photos: ${title}`} photos={photos} />
     </section>

@@ -21,7 +21,6 @@ export default function AboutSection() {
             width={1600}
             height={2000}
             sizes="(max-width: 1024px) 90vw, 55vw"
-            quality={90}
             className="settle aspect-[4/5] w-full object-cover lg:aspect-square lg:object-[50%_20%]"
           />
         </div>

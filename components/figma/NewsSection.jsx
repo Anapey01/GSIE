@@ -17,7 +17,6 @@ export default async function NewsSection() {
             width={1860}
             height={1240}
             sizes="(max-width: 1024px) 100vw, 75vw"
-            quality={90}
             className="settle aspect-[3/2] w-full object-cover object-[50%_75%] lg:aspect-video"
           />
         </div>
@@ -40,7 +39,6 @@ export default async function NewsSection() {
               width={1024}
               height={682}
               sizes="(max-width: 1024px) 100vw, 45vw"
-              quality={90}
               className="settle aspect-[3/2] w-full object-cover"
             />
           </div>

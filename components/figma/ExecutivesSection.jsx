@@ -206,7 +206,7 @@ export default function ExecutivesSection() {
             className="absolute left-0 top-0 cursor-[inherit] overflow-hidden bg-slate-800 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] will-change-transform"
             style={{ width: DESKTOP.width, height: DESKTOP.height }}
           >
-            <Image src={exec.image} alt="" fill sizes="300px" quality={90} draggable={false} className="object-cover" />
+            <Image src={exec.image} alt="" fill sizes="(max-width: 768px) 240px, 300px" draggable={false} className="object-cover" />
             <span
               ref={(el) => {
                 shadesRef.current[i] = el;

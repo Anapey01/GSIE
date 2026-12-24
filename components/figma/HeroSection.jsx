@@ -7,8 +7,7 @@ export default function HeroSection() {
         src="/images/chapter/annual-dinner-group.jpg"
         alt="Students and guests on the lawn at the GhIE Branch 1 Annual Dinner and Awards"
         fill
-        sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-        quality={90}
+        sizes="(max-width: 768px) 400px, (max-aspect-ratio: 16/9) 178vh, 100vw"
         className="-z-20 object-cover object-[42%_0%]"
         priority
       />
