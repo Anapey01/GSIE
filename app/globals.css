@@ -90,6 +90,15 @@
   }
 }
 
+/* A row that is swiped, not scrolled with a bar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes settle {
   from {
     transform: scale(1.12);

@@ -3,9 +3,9 @@ import { FOUNDER } from '@/lib/site';
 
 export default function FounderSection() {
   return (
-    <section id="founder" className="grid-page pb-20 text-center md:text-left lg:pb-32">
+    <section id="founder" className="grid-page pb-20 lg:pb-32">
       <h2 className="reveal section-title col-[2/14] md:col-[8/14] md:row-start-1 lg:col-[7/14]">Our founder</h2>
-      <div className="col-[4/12] mt-8 overflow-hidden md:col-[2/7] md:row-span-2 md:row-start-1 md:mt-0 lg:col-[2/6]">
+      <div className="col-[2/10] mt-8 overflow-hidden md:col-[2/7] md:row-span-2 md:row-start-1 md:mt-0 lg:col-[2/6]">
         <Image
           src={FOUNDER.image}
           alt={`Portrait of ${FOUNDER.name}`}

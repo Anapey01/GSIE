@@ -4,7 +4,7 @@ import { GALLERY, MEMBERS } from '@/lib/site';
 // Photos are placed in turn: large off the left edge, small on the right,
 // small on the left, large off the right edge. Then the pattern repeats.
 const PLACES = [
-  { cell: 'col-[1/15] md:col-[1/9]', frame: 'aspect-[3/2]', caption: 'pl-5 sm:pl-8 md:pl-0 md:text-right', sizes: '(max-width: 768px) 100vw, 60vw' },
+  { cell: 'col-[1/15] md:col-[1/9]', frame: 'aspect-[3/2]', caption: 'pl-5 sm:pl-8 lg:pl-[max(3rem,calc((100vw-1504px)/2))]', sizes: '(max-width: 768px) 100vw, 60vw' },
   { cell: 'col-[5/14] mt-14 md:col-[10/14] md:mt-28 lg:mt-44', frame: 'aspect-[3/4]', sizes: '(max-width: 768px) 70vw, 32vw' },
   { cell: 'col-[2/11] mt-14 md:col-[3/7] md:-mt-6 lg:-mt-16', frame: 'aspect-[3/4]', sizes: '(max-width: 768px) 70vw, 32vw' },
   { cell: 'col-[1/15] mt-14 md:col-[8/15] md:mt-24 lg:mt-40', frame: 'aspect-video', caption: 'pl-5 sm:pl-8 md:pl-0', sizes: '(max-width: 768px) 100vw, 52vw' },
