@@ -3,6 +3,7 @@ import Preloader from '@/components/Preloader';
 import Header from '@/components/figma/Header';
 import HeroSection from '@/components/figma/HeroSection';
 import AboutSection from '@/components/figma/AboutSection';
+import FounderSection from '@/components/figma/FounderSection';
 import ExecutivesSection from '@/components/figma/ExecutivesSection';
 import NewsSection from '@/components/figma/NewsSection';
 import GallerySection from '@/components/figma/GallerySection';
@@ -12,20 +13,22 @@ import FooterSection from '@/components/figma/FooterSection';
 
 export default async function Home() {
   const events = await getEvents();
+  const portalUrl = process.env.PORTAL_URL;
   return (
     <>
       <Preloader />
-      <Header portalUrl={process.env.PORTAL_URL} />
+      <Header portalUrl={portalUrl} />
       <main>
         <HeroSection />
         <AboutSection />
+        <FounderSection />
         <ExecutivesSection />
         <NewsSection />
         <GallerySection />
         <EventsCalendarSection events={events} />
         <MembershipCTA />
       </main>
-      <FooterSection />
+      <FooterSection portalUrl={portalUrl} />
     </>
   );
 }

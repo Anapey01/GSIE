@@ -39,18 +39,18 @@ export default function Header({ portalUrl }) {
           <Image src="/images/aamusted-logo.png" alt="University of Skills Training and Entrepreneurial Development" width={951} height={235} sizes="162px" className="h-8 w-auto max-[359px]:h-6 sm:h-10" priority />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-9">
           {LINKS.map((link) => (
             <a key={link.href} href={link.href} className="text-slate-600 transition-colors duration-300 hover:text-ghie-navy">
               {link.label}
             </a>
           ))}
           {portalUrl && (
-            <a href={portalUrl} className="text-slate-600 transition-colors duration-300 hover:text-ghie-navy">
+            <a href={portalUrl} className="border border-slate-300 px-4 py-3 font-semibold transition-colors duration-300 hover:border-ghie-navy xl:-mr-5 xl:px-6">
               Sign in
             </a>
           )}
-          <a href="#membership" className="btn-primary px-6 py-3">
+          <a href="#membership" className="btn-primary border border-transparent px-4 py-3 xl:px-6">
             Become a member
           </a>
         </nav>
@@ -79,11 +79,11 @@ export default function Header({ portalUrl }) {
             </a>
           ))}
           {portalUrl && (
-            <a href={portalUrl} className="block border-b border-slate-100 py-4 text-xl font-medium">
+            <a href={portalUrl} className="mr-3 mt-6 inline-flex border border-slate-300 px-7 py-4 font-semibold">
               Sign in
             </a>
           )}
-          <a href="#membership" onClick={() => setOpen(false)} className="btn-primary mt-6">
+          <a href="#membership" onClick={() => setOpen(false)} className="btn-primary mt-6 border border-transparent">
             Become a member
           </a>
         </nav>

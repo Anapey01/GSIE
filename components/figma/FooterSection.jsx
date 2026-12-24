@@ -19,10 +19,31 @@ const LINKS = [
 
 const GHIE = { label: 'ghie.org.gh', href: 'https://ghie.org.gh' };
 
-export default function FooterSection() {
+export default function FooterSection({ portalUrl }) {
   return (
     <footer className="bg-ghie-navy text-slate-300">
       <div className="container-page py-16 lg:py-20">
+        {portalUrl && (
+          <div className="mb-14 flex flex-col gap-8 border-b border-white/20 pb-14 lg:mb-20 lg:flex-row lg:items-end lg:justify-between lg:pb-20">
+            <div>
+              <h2 className="headline text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.08] tracking-[-0.03em] text-white">Member portal</h2>
+              <p className="mt-4 max-w-[30rem] text-lg leading-relaxed">
+                Members can check their card and dues. Alumni can join the chapter directory.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={portalUrl} className="btn-primary border border-transparent">
+                Sign in
+              </a>
+              <a
+                href={`${portalUrl}/signup`}
+                className="inline-flex items-center justify-center border border-white/40 px-7 py-4 font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-ghie-navy"
+              >
+                Create an account
+              </a>
+            </div>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-12 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-x-7 gap-y-5">
