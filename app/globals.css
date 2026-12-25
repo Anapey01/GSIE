@@ -90,18 +90,15 @@
   }
 }
 
-/* A row that is swiped, not scrolled with a bar */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 @keyframes settle {
   from {
     transform: scale(1.12);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift));
   }
 }
 
@@ -137,6 +134,19 @@
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 60%;
+    }
+
+    /* Overlapping photos slide into place at different speeds */
+    .drift,
+    .drift-slow {
+      --drift: 2.5rem;
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .drift-slow {
+      --drift: 5rem;
     }
   }
 }
