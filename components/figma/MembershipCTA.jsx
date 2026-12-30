@@ -35,7 +35,7 @@ export default function MembershipCTA() {
             <a href={SITE.membershipUrl || whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">
               {SITE.membershipUrl ? 'Sign up' : 'Message on WhatsApp'}
             </a>
-            <a href={tel} className="link">
+            <a href={tel} className="link -my-2 inline-block py-2">
               Call {contact.name}
             </a>
           </div>

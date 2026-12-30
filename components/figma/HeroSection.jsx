@@ -29,7 +29,7 @@ export default function HeroSection() {
             <a href="#membership" className="btn-primary">
               Become a member
             </a>
-            <a href="#executives" className="link">
+            <a href="#executives" className="link -my-2 py-2">
               Meet the executives
             </a>
           </div>

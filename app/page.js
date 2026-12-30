@@ -24,8 +24,8 @@ export default async function Home() {
         <HeroSection />
         <AboutSection />
         <FounderSection />
-        <InaugurationSection />
         <PatronSection />
+        <InaugurationSection />
         <ExecutivesSection />
         <NewsSection />
         <GallerySection />

@@ -32,7 +32,7 @@ export default function AboutSection() {
               Ghana. GhIE brings engineers and technicians together to build their skills and help shape national
               standards.
             </p>
-            <a href="https://ghie.org.gh" target="_blank" rel="noopener noreferrer" className="link mt-8 inline-block">
+            <a href="https://ghie.org.gh" target="_blank" rel="noopener noreferrer" className="link mt-6 inline-block py-2">
               Visit the GhIE website
             </a>
           </div>

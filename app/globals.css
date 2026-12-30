@@ -10,6 +10,8 @@
   html {
     /* Sections have generous top padding, so this only needs to clear part of the header */
     scroll-padding-top: 40px;
+    /* No grey flash on tapped links on iPhones; the links have their own hover and focus styles. */
+    -webkit-tap-highlight-color: transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {
