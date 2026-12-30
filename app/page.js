@@ -12,12 +12,21 @@ import GallerySection from '@/components/figma/GallerySection';
 import EventsCalendarSection from '@/components/figma/EventsCalendarSection';
 import MembershipCTA from '@/components/figma/MembershipCTA';
 import FooterSection from '@/components/figma/FooterSection';
+import { DESCRIPTION, JsonLd, NAME, SITE_URL, organization } from '@/lib/seo';
 
 export default async function Home() {
   const events = await getEvents();
   const portalUrl = process.env.PORTAL_URL;
   return (
     <>
+      <JsonLd
+        data={{
+          '@graph': [
+            organization,
+            { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: NAME, description: DESCRIPTION, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } },
+          ],
+        }}
+      />
       <Preloader />
       <Header portalUrl={portalUrl} />
       <main>

@@ -6,16 +6,28 @@ import FooterSection from '@/components/figma/FooterSection';
 import Album from '@/components/news/Album';
 import StoryCard, { photoNote } from '@/components/news/StoryCard';
 import StoryImage from '@/components/news/StoryImage';
+import { isCloudinary } from '@/lib/photos';
+import { JsonLd, SITE_URL, absolute, breadcrumbs, openGraph, organization, shareImage } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const story = await getStory(slug);
-  if (!story) return { title: 'Story not found' };
-  const image = story.image.startsWith('https://') ? [{ url: story.image, alt: story.alt }] : undefined;
+  if (!story) return { title: 'Story not found', robots: { index: false } };
+  const path = `/news/${story.slug}`;
+  const image = shareImage(story.image);
   return {
-    title: `${story.title} · GhIE USTED`,
+    title: story.title,
     description: story.summary,
-    openGraph: { type: 'article', title: story.title, description: story.summary, images: image },
+    alternates: { canonical: path },
+    openGraph: openGraph({
+      type: 'article',
+      url: path,
+      title: story.title,
+      description: story.summary,
+      publishedTime: story.isoDate,
+      section: 'News',
+      images: image ? [{ url: image, alt: story.alt, ...(isCloudinary(story.image) && { width: 1200, height: 630 }) }] : undefined,
+    }),
   };
 }
 
@@ -26,9 +38,32 @@ export default async function StoryPage({ params }) {
   const paragraphs = story.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const more = recent.filter((item) => item.slug !== story.slug).slice(0, 3);
   const portalUrl = process.env.PORTAL_URL;
+  const path = `/news/${story.slug}`;
+  const images = [story.image, ...story.photos.map((p) => p.url)].filter(Boolean).slice(0, 10).map(shareImage);
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@graph': [
+            {
+              '@type': 'NewsArticle',
+              '@id': `${absolute(path)}#article`,
+              mainEntityOfPage: absolute(path),
+              headline: story.title.slice(0, 110),
+              description: story.summary,
+              ...(paragraphs.length > 0 && { articleBody: paragraphs.join('\n\n') }),
+              image: [...new Set(images)],
+              ...(story.isoDate && { datePublished: story.isoDate, dateModified: story.isoDate }),
+              inLanguage: 'en',
+              author: { '@id': `${SITE_URL}/#organization` },
+              publisher: { '@id': `${SITE_URL}/#organization` },
+            },
+            organization,
+            breadcrumbs([['Home', '/'], ['News', '/news'], [story.title, path]]),
+          ],
+        }}
+      />
       <Header portalUrl={portalUrl} />
       <main>
         <article className="pb-20 pt-8 lg:pb-32 lg:pt-14">

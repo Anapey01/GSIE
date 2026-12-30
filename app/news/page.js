@@ -4,10 +4,15 @@ import Header from '@/components/figma/Header';
 import FooterSection from '@/components/figma/FooterSection';
 import StoryCard, { photoNote } from '@/components/news/StoryCard';
 import StoryImage from '@/components/news/StoryImage';
+import { JsonLd, breadcrumbs, openGraph } from '@/lib/seo';
+
+const DESCRIPTION = 'Talks, visits and events from the GhIE student chapter at USTED, with the photos from each one.';
 
 export const metadata = {
-  title: 'News · GhIE Student Chapter, USTED',
-  description: 'Talks, visits and events from the GhIE student chapter at USTED, with the photos from each one.',
+  title: 'News',
+  description: DESCRIPTION,
+  alternates: { canonical: '/news' },
+  openGraph: openGraph({ url: '/news', title: 'News from the GhIE student chapter at USTED', description: DESCRIPTION }),
 };
 
 export default async function NewsPage() {
@@ -17,6 +22,7 @@ export default async function NewsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbs([['Home', '/'], ['News', '/news']])} />
       <Header portalUrl={portalUrl} />
       <main className="pb-24 pt-12 lg:pb-36 lg:pt-20">
         <div className="grid-page">
