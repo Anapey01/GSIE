@@ -10,11 +10,11 @@ const CONTACTS = [
 ].filter(Boolean);
 
 const LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Executives', href: '#executives' },
-  { label: 'News', href: '#news' },
-  { label: 'Events', href: '#events' },
-  { label: 'Membership', href: '#membership' },
+  { label: 'About', href: '/#about' },
+  { label: 'Executives', href: '/#executives' },
+  { label: 'News', href: '/news' },
+  { label: 'Events', href: '/#events' },
+  { label: 'Membership', href: '/#membership' },
 ];
 
 const GHIE = { label: 'ghie.org.gh', href: 'https://ghie.org.gh' };

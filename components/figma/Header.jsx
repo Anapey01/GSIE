@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 const LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#executives', label: 'Executives' },
-  { href: '#news', label: 'News' },
-  { href: '#events', label: 'Events' },
+  { href: '/#about', label: 'About' },
+  { href: '/#executives', label: 'Executives' },
+  { href: '/news', label: 'News' },
+  { href: '/#events', label: 'Events' },
 ];
 
 export default function Header({ portalUrl }) {
@@ -50,7 +50,7 @@ export default function Header({ portalUrl }) {
               Sign in
             </a>
           )}
-          <a href="#membership" className="btn-primary border border-transparent px-4 py-3 xl:px-6">
+          <a href="/#membership" className="btn-primary border border-transparent px-4 py-3 xl:px-6">
             Become a member
           </a>
         </nav>
@@ -83,7 +83,7 @@ export default function Header({ portalUrl }) {
               Sign in
             </a>
           )}
-          <a href="#membership" onClick={() => setOpen(false)} className="btn-primary mt-6 border border-transparent">
+          <a href="/#membership" onClick={() => setOpen(false)} className="btn-primary mt-6 border border-transparent">
             Become a member
           </a>
         </nav>
