@@ -9,6 +9,15 @@ import StoryImage from '@/components/news/StoryImage';
 import { isCloudinary } from '@/lib/photos';
 import { JsonLd, SITE_URL, absolute, breadcrumbs, openGraph, organization, shareImage } from '@/lib/seo';
 
+// Each story page is made once and served from Vercel's cache, then remade at most once a minute,
+// so a crowd opening the same story does not reach the database. Newer stories are made on their first visit.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const news = await getNews(50);
+  return news.map((story) => ({ slug: story.slug }));
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const story = await getStory(slug);
