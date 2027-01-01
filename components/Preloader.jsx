@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 
 const GRID_BLOCK_SIZE = 60;
@@ -10,8 +11,6 @@ export default function Preloader() {
   const overlayRef = useRef(null);
   const gridRef = useRef(null);
   const wrapperRef = useRef(null);
-  const ringFrameRef = useRef(null);
-  const discFrameRef = useRef(null);
 
   useEffect(() => {
     if (!overlayRef.current || !gridRef.current) return;
@@ -41,29 +40,6 @@ export default function Preloader() {
       }
     }
 
-    // 2. Build Concentric Rings and 3D Gyroscope Discs
-    const ringFrame = ringFrameRef.current;
-    const discFrame = discFrameRef.current;
-    if (ringFrame && discFrame) {
-      ringFrame.innerHTML = '';
-      discFrame.innerHTML = '';
-
-      const num = 190;
-      for (let i = 1; i <= 3; i++) {
-        const ring = document.createElement('span');
-        ring.className = 'preloader-ring';
-        ring.style.width = `${i * 18 + num}px`;
-        ring.style.height = `${i * 18 + num}px`;
-
-        const disc = document.createElement('span');
-        disc.className = 'preloader-disc';
-        disc.style.animationDelay = `${i * 0.4 - 0.2}s`;
-
-        ringFrame.appendChild(ring);
-        discFrame.appendChild(disc);
-      }
-    }
-
     // Prevent body scroll during preloader
     document.body.style.overflow = 'hidden';
 
@@ -76,7 +52,7 @@ export default function Preloader() {
       },
     });
 
-    // Fade out central gyroscopic HUD
+    // Fade out the logo
     if (wrapperRef.current) {
       tl.to(wrapperRef.current, {
         opacity: 0,
@@ -128,13 +104,15 @@ export default function Preloader() {
       {/* 60px Block Grid */}
       <div ref={gridRef} className="preloader-grid" />
 
-      {/* Central 3D Gyroscope & Pulsing Status */}
+      {/* The GhIE logo, with a line that fills while the page gets ready */}
       <div ref={wrapperRef} className="preloader-animation-wrapper">
-        <p className="preloader-text">
-          Initializing Chapter Platform • GhIE USTED
-        </p>
-        <div ref={ringFrameRef} className="preloader-ring-frame" />
-        <div ref={discFrameRef} className="preloader-disc-frame" />
+        <div className="preloader-brand">
+          <Image src="/images/ghie-logo-white.png" alt="" width={435} height={141} priority className="preloader-logo" />
+          <span className="preloader-bar">
+            <span />
+          </span>
+          <p className="preloader-caption">Student chapter · USTED</p>
+        </div>
       </div>
     </div>
   );
