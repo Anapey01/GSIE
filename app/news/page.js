@@ -4,12 +4,13 @@ import Header from '@/components/figma/Header';
 import FooterSection from '@/components/figma/FooterSection';
 import StoryCard, { photoNote } from '@/components/news/StoryCard';
 import StoryImage from '@/components/news/StoryImage';
-import { JsonLd, breadcrumbs, openGraph } from '@/lib/seo';
+import { JsonLd, absolute, breadcrumbs, openGraph } from '@/lib/seo';
 
-const DESCRIPTION = 'Talks, visits and events from the GhIE student chapter at USTED, with the photos from each one.';
+const DESCRIPTION =
+  'News from the GhIE student chapter at USTED: talks, visits, conferences and events, with photo albums you can view and download.';
 
 export const metadata = {
-  title: 'News',
+  title: 'News and photos',
   description: DESCRIPTION,
   alternates: { canonical: '/news' },
   openGraph: openGraph({ url: '/news', title: 'News from the GhIE student chapter at USTED', description: DESCRIPTION }),
@@ -22,7 +23,23 @@ export default async function NewsPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbs([['Home', '/'], ['News', '/news']])} />
+      <JsonLd
+        data={{
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              url: absolute('/news'),
+              name: 'News from the GhIE student chapter at USTED',
+              description: DESCRIPTION,
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: news.map((story, i) => ({ '@type': 'ListItem', position: i + 1, url: absolute(`/news/${story.slug}`), name: story.title })),
+              },
+            },
+            breadcrumbs([['Home', '/'], ['News', '/news']]),
+          ],
+        }}
+      />
       <Header portalUrl={portalUrl} />
       <main className="pb-24 pt-12 lg:pb-36 lg:pt-20">
         <div className="grid-page">

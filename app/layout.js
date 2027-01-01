@@ -27,7 +27,7 @@ export const viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${hanken.variable} ${archivo.variable}`}>
+    <html lang="en-GH" className={`${hanken.variable} ${archivo.variable}`}>
       <body className="bg-white font-sans text-ghie-navy antialiased">{children}</body>
     </html>
   );

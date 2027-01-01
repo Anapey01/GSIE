@@ -7,7 +7,7 @@ import Album from '@/components/news/Album';
 import StoryCard, { photoNote } from '@/components/news/StoryCard';
 import StoryImage from '@/components/news/StoryImage';
 import { isCloudinary } from '@/lib/photos';
-import { JsonLd, SITE_URL, absolute, breadcrumbs, openGraph, organization, shareImage } from '@/lib/seo';
+import { JsonLd, SITE_URL, absolute, breadcrumbs, openGraph, organization, pageTitle, shareImage, shorten } from '@/lib/seo';
 
 // Each story page is made once and served from Vercel's cache, then remade at most once a minute,
 // so a crowd opening the same story does not reach the database. Newer stories are made on their first visit.
@@ -24,15 +24,16 @@ export async function generateMetadata({ params }) {
   if (!story) return { title: 'Story not found', robots: { index: false } };
   const path = `/news/${story.slug}`;
   const image = shareImage(story.image);
+  const description = shorten(story.summary);
   return {
-    title: story.title,
-    description: story.summary,
+    title: pageTitle(story.title),
+    description,
     alternates: { canonical: path },
     openGraph: openGraph({
       type: 'article',
       url: path,
       title: story.title,
-      description: story.summary,
+      description,
       publishedTime: story.isoDate,
       section: 'News',
       images: image ? [{ url: image, alt: story.alt, ...(isCloudinary(story.image) && { width: 1200, height: 630 }) }] : undefined,
