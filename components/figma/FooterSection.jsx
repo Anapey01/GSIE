@@ -91,7 +91,8 @@ export default function FooterSection({ portalUrl }) {
             )}
           </div>
           <LinkList title="On this page" links={LINKS} className="lg:col-span-3" />
-          <LinkList title={CONTACTS.length > 0 ? 'Contact' : 'GhIE'} links={[...CONTACTS, GHIE]} className="lg:col-span-3" />
+          {/* Full width on phones, so a long email address fits on one line */}
+          <LinkList title={CONTACTS.length > 0 ? 'Contact' : 'GhIE'} links={[...CONTACTS, GHIE]} className="col-span-2 sm:col-span-1 lg:col-span-3" />
         </div>
       </div>
     </footer>
@@ -105,7 +106,7 @@ function LinkList({ title, links, className }) {
       <ul className="mt-4 space-y-3">
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="transition-colors duration-300 hover:text-white">
+            <a href={link.href} className="transition-colors duration-300 [overflow-wrap:anywhere] hover:text-white">
               {link.label}
             </a>
           </li>
