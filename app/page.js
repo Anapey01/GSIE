@@ -12,7 +12,7 @@ import GallerySection from '@/components/figma/GallerySection';
 import EventsCalendarSection from '@/components/figma/EventsCalendarSection';
 import MembershipCTA from '@/components/figma/MembershipCTA';
 import FooterSection from '@/components/figma/FooterSection';
-import { DESCRIPTION, JsonLd, NAME, SITE_URL, organization } from '@/lib/seo';
+import { DESCRIPTION, JsonLd, NAME, SITE_URL, eventData, organization } from '@/lib/seo';
 
 export default async function Home() {
   const events = await getEvents();
@@ -24,6 +24,7 @@ export default async function Home() {
           '@graph': [
             organization,
             { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: NAME, description: DESCRIPTION, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } },
+            ...eventData(events),
           ],
         }}
       />
